@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="story-view"><img src="{{ story.image.url }}"><div class="story-overlay"><b>@{{ story.author.username }}</b><small>{{ story.created_at|timesince }} ago</small><p>{{ story.caption }}</p></div></div><div class="text-center mt-3"><a class="btn btn-soft" href="{% url 'feed' %}">Back to feed</a></div>{% endblock %}

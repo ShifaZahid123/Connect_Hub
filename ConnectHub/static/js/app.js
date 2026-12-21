@@ -1,0 +1,4 @@
+function sharePost(url){ if(navigator.share){navigator.share({title:'ConnectHub post',url}).catch(()=>{});} else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>alert('Post link copied!'));} else {prompt('Copy this link',url);} }
+function quickLike(img){const wrap=img.closest('.post-media');const heart=wrap.querySelector('.heart-burst');heart.classList.remove('show');void heart.offsetWidth;heart.classList.add('show');const card=img.closest('.post-card');const form=card.querySelector('.post-actions form');if(form && !form.querySelector('.action-btn').classList.contains('liked'))form.submit();}
+// Mobile double-tap gesture mirrors desktop double-click.
+document.querySelectorAll('.post-media img').forEach(img=>{let last=0;img.addEventListener('touchend',()=>{const now=Date.now();if(now-last<320)quickLike(img);last=now;},{passive:true});});
